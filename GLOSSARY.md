@@ -14,7 +14,24 @@ _Avoid_: Tenant, team, account, workspace
 The Etsy shop that belongs to an organization. An organization has at most one, and a shop belongs to at most one organization.
 _Avoid_: Store
 
+### People
+
+**Operator**:
+A person who runs Podpilot, opens organizations and invites their first owner. Being an operator gives no access to an organization's shop.
+_Avoid_: Administrator, superuser
+
+**Owner**, **Admin**, **Member**:
+The three roles a person can hold in an organization. All of them work on the shop and its images; only owners and admins manage the Etsy app, the Etsy connection and people.
+_Avoid_: Editor, manager
+
+**Invitation**:
+An offer, sent to one email address, to join an organization with a role. An account can only be created from one.
+
 ### Connections
+
+**Etsy app**:
+The registration with Etsy, made by a shop's owner, through which Podpilot reaches that shop. Each organization brings its own.
+_Avoid_: API key, developer account
 
 **Etsy connection**:
 The permission a shop's owner gives Podpilot to read and change that shop on Etsy. It can be renewed, but only for the same shop.
@@ -27,7 +44,7 @@ _Avoid_: Connector, grant, session
 ### Work
 
 **Proposal**:
-A prepared change to a listing that has not been sent to Etsy. It is applied at most once and expires if it is not applied.
+A prepared change to a listing that has not been sent to Etsy. It can be prepared by a person or by Claude, is applied at most once or rejected, and expires after 24 hours.
 _Avoid_: Draft, pending edit
 
 **News**:
@@ -37,3 +54,7 @@ _Avoid_: Notification, alert
 **Image**:
 A generated or print-ready picture that belongs to one organization. Anyone who has its address can open it, but only its organization can work with it.
 _Avoid_: Asset, design, file
+
+**Daily image limit**:
+How much image generation an organization may use in one day. An operator sets it.
+_Avoid_: Quota, credits
